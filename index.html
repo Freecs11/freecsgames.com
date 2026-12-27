@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://freecsgames.com/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="font/alegreya.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?2">
 </head>
 <body>
 
@@ -44,9 +44,9 @@
     <p>It burns down all the time, and fighting is what feeds it. So you go out into the swarm, and where you have been, the ground wakes up green.</p>
   </div>
   <div class="films">
-    <figure><video muted loop playsinline preload="none" poster="film/chain.jpg" src="film/chain.mp4"></video><figcaption>A lantern on a chain, swung through a crowd</figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="film/chain.jpg?2" src="film/chain.mp4?2"></video><figcaption>A lantern on a chain, swung through a crowd</figcaption></figure>
     <figure><video muted loop playsinline preload="none" poster="film/moth-queen.jpg" src="film/moth-queen.mp4"></video><figcaption>The Moth Queen, in the Cold Barrows</figcaption></figure>
-    <figure><video muted loop playsinline preload="none" poster="film/lamplighter.jpg" src="film/lamplighter.mp4"></video><figcaption>The Lamplighter, in the Ashen Yard</figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="film/lamplighter.jpg?2" src="film/lamplighter.mp4?2"></video><figcaption>The Lamplighter, in the Ashen Yard</figcaption></figure>
   </div>
 </section>
 
@@ -124,6 +124,20 @@
   // Films play only while they are on the screen.
   const films = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !still ? e.target.play().catch(() => {}) : e.target.pause()), {threshold:.35});
   document.querySelectorAll('video').forEach(v => { if (still) v.controls = true; films.observe(v); });
+
+  // On a narrow screen the films are a row: a finger swipes it, a mouse drags it.
+  const row = document.querySelector('.films');
+  let from = null;
+  row.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0 && row.scrollWidth > row.clientWidth) { from = [e.clientX, row.scrollLeft]; row.setPointerCapture(e.pointerId); row.classList.add('held'); e.preventDefault(); } });
+  row.addEventListener('pointermove', e => { if (from) row.scrollLeft = from[1] - (e.clientX - from[0]); });
+  ['pointerup', 'pointercancel'].forEach(n => row.addEventListener(n, () => {
+    if (!from) return;
+    from = null;
+    const mid = row.scrollLeft + row.clientWidth / 2, f = [...row.children].map(c => c.offsetLeft - row.offsetLeft + c.offsetWidth / 2);
+    const to = f.reduce((a, b) => Math.abs(b - mid) < Math.abs(a - mid) ? b : a);
+    row.scrollTo({left: to - row.clientWidth / 2, behavior: 'smooth'});
+    setTimeout(() => row.classList.remove('held'), 450);
+  }));
 
   // Morning: by hand with a click; by itself on a screen that cannot hover.
   document.querySelectorAll('.map').forEach(m => m.addEventListener('click', () => m.classList.toggle('won')));
