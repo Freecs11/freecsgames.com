@@ -2,48 +2,135 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Freecs Games makes Duskbearer, a survivor game for Android where light is everything.">
-<meta name="theme-color" content="#0b0e1a">
-<title>Freecs Games</title>
-<link rel="icon" type="image/png" href="img/duskbearer.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freecs Games: Duskbearer, coming soon to Android</title>
+<meta name="description" content="Freecs Games is an independent game developer. Duskbearer, a survivor game where light is everything, is in progress and coming soon to Android.">
+<meta name="theme-color" content="#05070f">
+<link rel="canonical" href="https://freecsgames.com/">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Duskbearer, a game by Freecs Games">
+<meta property="og:description" content="Carry the only light. In progress, coming soon to Android.">
+<meta property="og:url" content="https://freecsgames.com/">
+<meta property="og:image" content="https://freecsgames.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="font/alegreya.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<main>
-<section class="intro">
-  <h1>Freecs Games</h1>
-  <p>An independent game developer.</p>
+<section class="street" id="top">
+  <picture><source media="(max-aspect-ratio:4/5)" srcset="img/street-night-tall.webp"><img src="img/street-night.webp" alt="A hooded wanderer with a lantern on a dark cobbled street. Eyes shine in the dark around them."></picture>
+  <picture class="lit"><source media="(max-aspect-ratio:4/5)" srcset="img/street-lit-tall.webp"><img src="img/street-lit.webp" alt=""></picture>
+  <div class="warm"></div>
+  <header class="bar">
+    <a class="name" href="#top">Freecs Games</a>
+    <nav><a href="#duskbearer">The game</a><a href="#studio">About</a><a href="#contact">Contact</a></nav>
+  </header>
+  <div class="title">
+    <h1>Duskbearer</h1>
+    <p>Carry the only light.</p>
+    <span class="badge">In progress, coming soon to Android</span>
+  </div>
+  <p class="hint">Move your light. Something is standing in the dark.</p>
 </section>
 
-<section class="game">
-  <img src="img/duskbearer.png" width="384" height="384" alt="A lit lantern, the icon of Duskbearer">
-  <div>
-    <h2>Duskbearer</h2>
-    <p class="soon">Coming to Android</p>
-    <p>
-      The lamps went out, one station at a time. You picked up the last
-      lantern.
-    </p>
-    <p>
-      Duskbearer is a one-thumb survivor game where light is everything. You
-      carry the only flame: it is how far you can see, how far you can shoot,
-      and the only place the things in the dark can be hurt. It burns down
-      all the time, so you have to go out into the swarm to feed it.
-    </p>
+<main>
+<section class="wrap game" id="duskbearer">
+  <div class="words">
+    <h2>What the light doesn’t touch, you can’t hurt</h2>
+    <p class="lead">The lamps went out, one station at a time. You picked up the last lantern.</p>
+    <p>Duskbearer is a survivor game you play with one thumb. Your lantern is how far you can see, how far you can shoot, and the only place the things in the dark can be hurt.</p>
+    <p>It burns down all the time, and fighting is what feeds it. So you go out into the swarm, and where you have been, the ground wakes up green.</p>
+  </div>
+  <div class="films">
+    <figure><video muted loop playsinline preload="none" poster="film/chain.jpg" src="film/chain.mp4"></video><figcaption>A lantern on a chain, swung through a crowd</figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="film/moth-queen.jpg" src="film/moth-queen.mp4"></video><figcaption>The Moth Queen, in the Cold Barrows</figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="film/lamplighter.jpg" src="film/lamplighter.mp4"></video><figcaption>The Lamplighter, in the Ashen Yard</figcaption></figure>
   </div>
 </section>
 
-<section>
-  <h2>Contact</h2>
-  <p>Questions, problems or ideas: <a href="mailto:freecs.vault@gmail.com">freecs.vault@gmail.com</a></p>
+<section class="wrap places">
+  <header><h2>Six places to bring the morning back to</h2><p>Every night you survive ends in a sunrise. Choose a place to see it by day.</p></header>
+  <div class="maps">
+    <button class="map" type="button"><span class="view"><img loading="lazy" src="img/yard-night.webp" alt=""><img class="day" loading="lazy" src="img/yard-day.webp" alt=""></span><b>The Ashen Yard</b><small>A dead station yard, and nothing to light your way but the lantern you carry.</small></button>
+    <button class="map" type="button"><span class="view"><img loading="lazy" src="img/village-night.webp" alt=""><img class="day" loading="lazy" src="img/village-day.webp" alt=""></span><b>The Hollow Village</b><small>Abandoned houses, and braziers still burning.</small></button>
+    <button class="map" type="button"><span class="view"><img loading="lazy" src="img/barrows-night.webp" alt=""><img class="day" loading="lazy" src="img/barrows-day.webp" alt=""></span><b>The Cold Barrows</b><small>A burial moor under frost, with six cold beacons to wake.</small></button>
+    <button class="map" type="button"><span class="view"><img loading="lazy" src="img/mire-night.webp" alt=""><img class="day" loading="lazy" src="img/mire-day.webp" alt=""></span><b>The Drowned Mire</b><small>A swamp with one light in it, and the light walks.</small></button>
+    <button class="map" type="button"><span class="view"><img loading="lazy" src="img/wood-night.webp" alt=""><img class="day" loading="lazy" src="img/wood-day.webp" alt=""></span><b>The Gallows Wood</b><small>Dusk under the hanging trees, where five marks hunt.</small></button>
+    <button class="map" type="button"><span class="view"><img loading="lazy" src="img/cinder-night.webp" alt=""><img class="day" loading="lazy" src="img/cinder-day.webp" alt=""></span><b>The Cinder Reach</b><small>Black rock and open vents, and the fires move.</small></button>
+  </div>
+</section>
+
+<section class="wrap studio" id="studio">
+  <div>
+    <h2>Freecs Games</h2>
+    <p>Freecs Games is an independent game developer. Duskbearer is the first game, and it is being made right now.</p>
+    <p>The next games will have their place here too, once there is something to show.</p>
+  </div>
+  <div class="card">
+    <div class="icon"><img src="img/duskbearer.png" width="148" height="148" alt="Duskbearer’s icon, a lit lantern"><span class="badge">In progress</span></div>
+    <div>
+      <h3>Duskbearer</h3>
+      <dl><dt>Status</dt><dd>In progress, coming soon</dd><dt>Platform</dt><dd>Android</dd><dt>Kind</dt><dd>Survivor action, one thumb</dd><dt>Developer</dt><dd>Freecs Games</dd></dl>
+    </div>
+  </div>
 </section>
 </main>
 
-<footer>
-  <p>Freecs Games &middot; <a href="mailto:freecs.vault@gmail.com">freecs.vault@gmail.com</a></p>
+<footer class="morning" id="contact">
+  <picture><source media="(max-aspect-ratio:4/5)" srcset="img/street-morning-tall.webp"><img loading="lazy" src="img/street-morning.webp" alt="The same street in the morning, full of flowers"></picture>
+  <div class="say"><h2>Say hello</h2><a href="mailto:freecs.vault@gmail.com">freecs.vault@gmail.com</a></div>
+  <p class="foot">© 2026 Freecs Games.</p>
 </footer>
 
+<script>
+(() => {
+  const street = document.querySelector('.street'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // The lantern in the wanderer's hand, as a share of the picture (wide, tall).
+  const hand = {wide:[2560,1440,.533,.757], tall:[1170,2100,.572,.688]};
+  let x, y, tx, ty, r = 0, last = -1e9, seen = true, moved = 0;
+  const home = () => {
+    const W = street.clientWidth, H = street.clientHeight, tall = W / H <= .8, [w,h,a,b] = tall ? hand.tall : hand.wide;
+    const k = Math.max(W / w, H / h), py = parseFloat(getComputedStyle(street.querySelector('img')).objectPosition.split(' ')[1]) / 100;
+    return [(W - w * k) / 2 + a * w * k, (H - h * k) * py + b * h * k];
+  };
+  [x, y] = [tx, ty] = home();
+  const follow = e => {
+    const b = street.getBoundingClientRect();
+    const nx = e.clientX - b.left, ny = e.clientY - b.top;
+    moved += Math.hypot(nx - tx, ny - ty);
+    [tx, ty, last] = [nx, ny, performance.now()];
+    if (moved > 500) street.classList.add('found');
+  };
+  street.addEventListener('pointermove', follow, {passive:true});
+  street.addEventListener('pointerdown', follow, {passive:true});
+  street.addEventListener('touchmove', e => follow(e.touches[0]), {passive:true});
+  new IntersectionObserver(e => { if ((seen = e[0].isIntersecting)) requestAnimationFrame(draw); }).observe(street);
+  function draw(t) {
+    if (!seen) return;
+    const W = street.clientWidth, H = street.clientHeight, base = Math.max(170, Math.min(W, H) * .4);
+    if (!still && t - last > 6000) {           // nobody is holding it: it walks by itself
+      const [hx, hy] = home(), s = t / 1000;
+      tx = hx + Math.sin(s * .42) * W * .34; ty = hy - Math.abs(Math.sin(s * .27)) * H * .26;
+    }
+    x += (tx - x) * .11; y += (ty - y) * .11;
+    r = base * (still ? 1 : 1 + Math.sin(t / 160) * .012 + Math.sin(t / 71) * .008);
+    street.style.setProperty('--x', x.toFixed(1) + 'px'); street.style.setProperty('--y', y.toFixed(1) + 'px'); street.style.setProperty('--r', r.toFixed(1) + 'px');
+    requestAnimationFrame(draw);
+  }
+  addEventListener('resize', () => { if (performance.now() - last > 6000) [tx, ty] = home(); });
+
+  // Films play only while they are on the screen.
+  const films = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !still ? e.target.play().catch(() => {}) : e.target.pause()), {threshold:.35});
+  document.querySelectorAll('video').forEach(v => { if (still) v.controls = true; films.observe(v); });
+
+  // Morning: by hand with a click; by itself on a screen that cannot hover.
+  document.querySelectorAll('.map').forEach(m => m.addEventListener('click', () => m.classList.toggle('won')));
+  if (matchMedia('(hover:none)').matches) {
+    document.querySelectorAll('.map .view').forEach(v => { const m = v.parentElement; new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { setTimeout(() => m.classList.add('won'), 500); o.disconnect(); } }, {threshold:.95}).observe(v); });
+  }
+})();
+</script>
 </body>
 </html>
